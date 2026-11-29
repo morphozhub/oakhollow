@@ -263,8 +263,8 @@ def critique_schema(labels: list[str]) -> dict:
 
 
 CHECKLIST_SYSTEM = "You read a product photo into a precise part list for a 3D reconstruction. Reply with JSON only."
-CHECKLIST_USER = ("List what a 3D model of the main object in this photo must contain. Give: the object in a few words; its overall "
-                  "proportions as width : height : depth with the longest as 1.00, and how it rests or stands; then every distinct "
+CHECKLIST_USER = ("List what a 3D model of the main object in this photo must contain. Give: the object in a few words; how it "
+                  "rests or stands (upright, lying flat, leaning, hanging), in words and without numbers; then every distinct "
                   "visible part with its count (count repeated parts exactly: legs, wheels, buttons, stones, slats, holes, handles), "
                   "where it sits on the object, its shape, and its color as a hex value with the material. Add up to eight small "
                   "details a viewer would notice (text copied letter by letter, logos, seams, patterns, rims, stitching). List only "
@@ -278,8 +278,8 @@ def checklist_schema() -> dict:
             "properties": {"name": {"type": "string"}, "count": {"type": "integer"}, "where": {"type": "string"},
                            "shape": {"type": "string"}, "color": {"type": "string"}}}
     return {"format": {"type": "json_schema", "name": "photo_parts", "strict": True, "schema": {
-        "type": "object", "additionalProperties": False, "required": ["object", "proportions", "parts", "details"],
-        "properties": {"object": {"type": "string"}, "proportions": {"type": "string"},
+        "type": "object", "additionalProperties": False, "required": ["object", "stance", "parts", "details"],
+        "properties": {"object": {"type": "string"}, "stance": {"type": "string"},
                        "parts": {"type": "array", "items": part}, "details": {"type": "array", "items": {"type": "string"}}}}}}
 
 

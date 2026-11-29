@@ -771,7 +771,7 @@ class Pipeline:
         reply = self.run_stage(pool, [call])[0]
         try:
             answer = json.loads(reply.output_text) if reply is not None else None
-            lines = [f"Object: {str(answer['object'])[:120]}", f"Overall proportions: {str(answer['proportions'])[:200]}"]
+            lines = [f"Object: {str(answer['object'])[:120]}", f"How it stands: {str(answer['stance'])[:200]}"]
             for part in answer["parts"][:24]:
                 lines.append(f"- {str(part['name'])[:60]} x{int(part['count'])}: {str(part['where'])[:100]}; "
                              f"{str(part['shape'])[:120]}; {str(part['color'])[:60]}")
